@@ -4,19 +4,16 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { isPluginEnabled } from "@api/PluginManager";
 import { Settings, useSettings } from "@api/Settings";
 import { Card } from "@components/Card";
 import { Flex } from "@components/Flex";
 import { Heading } from "@components/Heading";
-import { FolderIcon, PaintbrushIcon, PencilIcon, PlusIcon, RestartIcon } from "@components/Icons";
+import { FolderIcon, PaintbrushIcon, PlusIcon, RestartIcon } from "@components/Icons";
 import { Link } from "@components/Link";
 import { Margins } from "@components/margins";
 import { Paragraph } from "@components/Paragraph";
 import { QuickAction, QuickActionCard } from "@components/settings/QuickAction";
-import { openPluginModal } from "@components/settings/tabs/plugins/PluginModal";
 import { UserThemeHeader } from "@main/themes";
-import ClientThemePlugin from "@plugins/clientTheme";
 import { classNameFactory } from "@utils/css";
 import { findLazy } from "@webpack";
 import { useEffect, useRef, useState } from "@webpack/common";
@@ -35,7 +32,6 @@ type FileInput = ComponentType<{
 
 const FileInput: FileInput = findLazy(m => m.prototype?.activateUploadDialogue && m.prototype.setRef);
 
-// When a local theme is enabled/disabled, update the settings
 function onLocalThemeChange(fileName: string, value: boolean) {
     if (value) {
         if (Settings.enabledThemes.includes(fileName)) return;
@@ -116,7 +112,6 @@ export function LocalThemesTab() {
         refreshLocalThemes();
     }, []);
 
-    // This condition is compile time so conditional hook is okay
     if (IS_WEB) useDropFile(refreshLocalThemes);
 
     async function refreshLocalThemes() {
@@ -182,14 +177,6 @@ export function LocalThemesTab() {
                             action={() => VencordNative.quickCss.openEditor()}
                             Icon={PaintbrushIcon}
                         />
-
-                        {isPluginEnabled(ClientThemePlugin.name) && (
-                            <QuickAction
-                                text="Edit ClientTheme"
-                                action={() => openPluginModal(ClientThemePlugin)}
-                                Icon={PencilIcon}
-                            />
-                        )}
                     </>
                 </QuickActionCard>
 
